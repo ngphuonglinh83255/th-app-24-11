@@ -1,24 +1,22 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { Tabs } from "expo-router";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+export default function TabLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Tabs
+      screenOptions={{
+        tabBarStyle: { display: "none" },   // ẨN TABS
+        headerShown: false,                 // ẨN HEADER ALWAYS
+      }}
+    >
+      <Tabs.Screen name="menu" options={{ href: null }} />  {/* THÊM MENU */}
+      <Tabs.Screen name="index" options={{ title: "Danh sách SV" }} />
+      <Tabs.Screen name="login" options={{ title: "Login" }} />
+      <Tabs.Screen name="countdown" options={{ title: "Countdown" }} />
+      <Tabs.Screen name="todo" options={{ title: "To-Do" }} />
+      <Tabs.Screen name="gallery" options={{ title: "Gallery" }} />
+      <Tabs.Screen name="weather" options={{ title: "Weather" }} />
+      <Tabs.Screen name="articles" options={{ title: "Bài viết" }} />
+      <Tabs.Screen name="navigation/home" options={{ title: "Home" }} />
+    </Tabs>
   );
 }
